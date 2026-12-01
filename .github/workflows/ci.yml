@@ -14,14 +14,12 @@ jobs:
     name: Python scripts (compile + import)
     runs-on: [self-hosted, Linux, blackpearl]
     timeout-minutes: 7
+    # Pinned Python image (bookworm, not slim) for pyscf wheels / occasional native builds.
+    container:
+      image: python:3.11.11-bookworm
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
 
       - name: Create venv and install dependencies
         run: |

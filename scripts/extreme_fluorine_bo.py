@@ -1,7 +1,16 @@
 #!/usr/bin/env python3
 """Push fluorine sigma + 2*pi bond order to the absolute physical extreme across 3d/4d/5d d^0 and main-group super-cations."""
-import json, sys, time
-sys.path.insert(0, "/home/s4il0r/.gemini/antigravity/scratch/fluorine-triple-bonds/scripts")
+import json
+import sys
+import time
+from pathlib import Path
+
+_scripts_dir = Path(__file__).resolve().parent
+if str(_scripts_dir) not in sys.path:
+    sys.path.insert(0, str(_scripts_dir))
+from repo_paths import RESULTS_DIR, ensure_scripts_on_path
+
+ensure_scripts_on_path()
 from design_fluorine_triple_bonds import eval_candidate
 
 candidates = [
@@ -25,6 +34,6 @@ for name, fn, q, spin, bounds in candidates:
     except Exception as e:
         print(f"  {name:22s} | ERROR: {e}", flush=True)
 
-with open("/home/s4il0r/.gemini/antigravity/scratch/fluorine-triple-bonds/results/extreme_bo_results.json", "w") as f:
+with open(RESULTS_DIR / "extreme_bo_results.json", "w") as f:
     json.dump({"candidates": res, "elapsed_s": round(time.time() - t0, 1)}, f, indent=2)
 print(f"\nDONE in {time.time() - t0:.1f}s", flush=True)

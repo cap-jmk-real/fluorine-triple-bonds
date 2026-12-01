@@ -8,15 +8,24 @@
 2. Fix the charge-transfer avoided-crossing spikes on [TiF]3+ and [WF]5+ PES curves
    using broken-symmetry UKS and regenerate a spotless fig3_highres_pes_barriers.{png,pdf}.
 """
-import json, os, sys, time
+import json
+import os
+import sys
+import time
+from pathlib import Path
 import numpy as np
 from pyscf import gto, dft
 from scipy import optimize
 
-sys.path.insert(0, "/home/s4il0r/.gemini/antigravity/scratch/fluorine-triple-bonds/scripts")
+_scripts_dir = Path(__file__).resolve().parent
+if str(_scripts_dir) not in sys.path:
+    sys.path.insert(0, str(_scripts_dir))
+from repo_paths import RESULTS_DIR, ensure_scripts_on_path
+
+ensure_scripts_on_path()
 from design_fluorine_triple_bonds import mayer_xf_bond_order
 
-OUT_DIR = "/home/s4il0r/.gemini/antigravity/scratch/fluorine-triple-bonds/results"
+OUT_DIR = RESULTS_DIR
 
 
 def eval_pbe0(atom_str, charge, spin=0, basis="def2-TZVP"):

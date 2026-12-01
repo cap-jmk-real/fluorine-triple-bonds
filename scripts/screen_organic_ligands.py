@@ -21,12 +21,18 @@ import os
 import sys
 import time
 import json
+from pathlib import Path
 import numpy as np
 
-sys.path.insert(0, "/home/s4il0r/.gemini/antigravity/scratch/fluorine-triple-bonds/scripts")
+_scripts_dir = Path(__file__).resolve().parent
+if str(_scripts_dir) not in sys.path:
+    sys.path.insert(0, str(_scripts_dir))
+from repo_paths import RESULTS_DIR, ensure_scripts_on_path
+
+ensure_scripts_on_path()
 from investigate_f_pi_donor_ligands import eval_complex
 
-OUT_DIR = "/home/s4il0r/.gemini/antigravity/scratch/fluorine-triple-bonds/results"
+OUT_DIR = RESULTS_DIR
 
 
 def _rot_z(x, y, z, rad):

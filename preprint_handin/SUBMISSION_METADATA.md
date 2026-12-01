@@ -35,5 +35,5 @@ Fluorine triple bond; Manganese monofluoride; Relativistic quantum chemistry; X2
 ## 4. Submission Notes & Comments
 
 * **Comments Field:** 6 pages, 4 figures, 32 references.
-* **Code and Data Repository:** https://github.com/cap-jmk-real/open-research (Track 13)
+* **Code and Data Repository:** https://github.com/cap-jmk-real/fluorine-triple-bonds
 * **License:** Creative Commons Attribution 4.0 International (CC BY 4.0)

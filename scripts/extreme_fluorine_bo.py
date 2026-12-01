@@ -25,15 +25,21 @@ candidates = [
     ("[HfF]3+ (5d0, 1S+)",  lambda r: f"Hf 0 0 0; F 0 0 {r}", 3, 0, (1.60, 2.20)),
 ]
 
-t0 = time.time()
-print("=== EXTREME FLUORINE BOND-ORDER FRONTIER (X2C-PBE0 & X2C-HF / cc-pVTZ-DK) ===", flush=True)
-res = []
-for name, fn, q, spin, bounds in candidates:
-    try:
-        res.append(eval_candidate(name, fn, q, spin, bounds))
-    except Exception as e:
-        print(f"  {name:22s} | ERROR: {e}", flush=True)
 
-with open(RESULTS_DIR / "extreme_bo_results.json", "w") as f:
-    json.dump({"candidates": res, "elapsed_s": round(time.time() - t0, 1)}, f, indent=2)
-print(f"\nDONE in {time.time() - t0:.1f}s", flush=True)
+def main():
+    t0 = time.time()
+    print("=== EXTREME FLUORINE BOND-ORDER FRONTIER (X2C-PBE0 & X2C-HF / cc-pVTZ-DK) ===", flush=True)
+    res = []
+    for name, fn, q, spin, bounds in candidates:
+        try:
+            res.append(eval_candidate(name, fn, q, spin, bounds))
+        except Exception as e:
+            print(f"  {name:22s} | ERROR: {e}", flush=True)
+
+    with open(RESULTS_DIR / "extreme_bo_results.json", "w") as f:
+        json.dump({"candidates": res, "elapsed_s": round(time.time() - t0, 1)}, f, indent=2)
+    print(f"\nDONE in {time.time() - t0:.1f}s", flush=True)
+
+
+if __name__ == "__main__":
+    main()

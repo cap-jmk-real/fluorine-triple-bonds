@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  scripts:
+    name: Python scripts (compile + import)
+    runs-on: [self-hosted, Linux, blackpearl]
+    timeout-minutes: 7
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Create venv and install dependencies
+        run: |
+          python -m venv .venv
+          . .venv/bin/activate
+          python -m pip install --upgrade pip
+          pip install -r requirements-ci.txt
+
+      - name: py_compile all scripts
+        run: |
+          . .venv/bin/activate
+          python -m py_compile scripts/*.py
+
+      - name: Import smoke test (no heavy QC execution)
+        env:
+          PYTHONPATH: ${{ github.workspace }}/scripts
+        run: |
+          . .venv/bin/activate
+          set -euo pipefail
+          for f in scripts/*.py; do
+            mod="$(basename "$f" .py)"
+            echo "Importing ${mod} ..."
+            python -c "import importlib; importlib.import_module('${mod}')"
+          done
+
+  latex:
+    name: LaTeX paper build
+    runs-on: [self-hosted, Linux, blackpearl]
+    timeout-minutes: 7
+    # Pinned TeX Live image (fixed tag); digest updates require a deliberate bump here.
+    container:
+      image: ghcr.io/xu-cheng/texlive-full:20250101
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build paper/main.tex
+        working-directory: paper
+        run: latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
+
+      - name: Upload PDF artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: paper-main-pdf
+          path: paper/main.pdf
+          if-no-files-found: error

@@ -14,12 +14,19 @@ Computes equilibrium terminal M-F distance r_e, Mayer total BO, sigma/pi decompo
 and Lowdin charge q(F) at PBE0/def2-SVP (relax) -> PBE0/def2-TZVP (single-point BO).
 """
 import os
+import sys
 import time
 import json
+from pathlib import Path
 import numpy as np
 from pyscf import gto, dft
 
-OUT_DIR = "/home/s4il0r/.gemini/antigravity/scratch/fluorine-triple-bonds/results"
+_scripts_dir = Path(__file__).resolve().parent
+if str(_scripts_dir) not in sys.path:
+    sys.path.insert(0, str(_scripts_dir))
+from repo_paths import RESULTS_DIR
+
+OUT_DIR = RESULTS_DIR
 
 
 def mayer_bo_sigma_pi(mf, a1=0, a2=1):

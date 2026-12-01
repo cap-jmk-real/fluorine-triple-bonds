@@ -7,11 +7,19 @@ Test Julian's two stabilization strategies:
       Compressing R(M-F) in neutral F-TiH3 and monocationic [F-VH3]+ from r_e down to 1.35 A
       to quantify how much caging boosts sigma/pi Mayer bond order vs. compression energy cost.
 """
-import sys, time
+import sys
+import time
+from pathlib import Path
 import numpy as np
 from pyscf import gto, dft
 from scipy import optimize
-sys.path.insert(0, "/home/s4il0r/.gemini/antigravity/scratch/fluorine-triple-bonds/scripts")
+
+_scripts_dir = Path(__file__).resolve().parent
+if str(_scripts_dir) not in sys.path:
+    sys.path.insert(0, str(_scripts_dir))
+from repo_paths import ensure_scripts_on_path
+
+ensure_scripts_on_path()
 from design_fluorine_triple_bonds import mayer_xf_bond_order
 
 def run_sp(atom_str, charge, basis="def2-TZVP"):

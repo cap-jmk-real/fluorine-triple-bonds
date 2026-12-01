@@ -7,13 +7,20 @@ Generate Figure 4 for Paper 1 (fig4_ligand_supramolecular_engineering.{png,pdf})
 """
 import os
 import json
+import sys
+from pathlib import Path
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-RES_DIR = "/home/s4il0r/.gemini/antigravity/scratch/fluorine-triple-bonds/results"
-FIG_DIR = "/home/s4il0r/.gemini/antigravity/scratch/fluorine-triple-bonds/figures"
+_scripts_dir = Path(__file__).resolve().parent
+if str(_scripts_dir) not in sys.path:
+    sys.path.insert(0, str(_scripts_dir))
+from repo_paths import FIGURES_DIR, RESULTS_DIR
+
+RES_DIR = RESULTS_DIR
+FIG_DIR = FIGURES_DIR
 
 
 def main():

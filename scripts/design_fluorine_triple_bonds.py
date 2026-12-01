@@ -9,12 +9,19 @@ comparison using X2C-PBE0 / cc-pVTZ-DK (plus X2C-CCSD / MP2 verification on top 
 """
 import json
 import os
+import sys
 import time
+from pathlib import Path
 import numpy as np
 from pyscf import gto, dft, scf, mp
 from scipy import optimize
 
-OUT_JSON = "/home/s4il0r/.gemini/antigravity/scratch/fluorine-triple-bonds/results/triple_bond_design_screen.json"
+_scripts_dir = Path(__file__).resolve().parent
+if str(_scripts_dir) not in sys.path:
+    sys.path.insert(0, str(_scripts_dir))
+from repo_paths import RESULTS_DIR
+
+OUT_JSON = RESULTS_DIR / "triple_bond_design_screen.json"
 
 
 def mayer_xf_bond_order(mol, dm, idx_X=0, idx_F=1):

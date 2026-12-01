@@ -11,14 +11,20 @@ Strategy: d^0 early/mid transition metals with ZERO pi-donor competition in the 
 import json
 import sys
 import time
+from pathlib import Path
 import numpy as np
 from pyscf import gto, dft
 from scipy import optimize
 
-sys.path.insert(0, "/home/s4il0r/.gemini/antigravity/scratch/fluorine-triple-bonds/scripts")
+_scripts_dir = Path(__file__).resolve().parent
+if str(_scripts_dir) not in sys.path:
+    sys.path.insert(0, str(_scripts_dir))
+from repo_paths import RESULTS_DIR, ensure_scripts_on_path
+
+ensure_scripts_on_path()
 from design_fluorine_triple_bonds import mayer_xf_bond_order
 
-OUT_JSON = "/home/s4il0r/.gemini/antigravity/scratch/fluorine-triple-bonds/results/organometallic_fluorine_screen.json"
+OUT_JSON = RESULTS_DIR / "organometallic_fluorine_screen.json"
 
 
 def make_c3v_ligands(lig_atoms_fn, r_ml, z_tilt=-0.35):

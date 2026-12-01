@@ -34,6 +34,7 @@ jobs:
           python -m py_compile scripts/*.py
 
       - name: Import smoke test (no heavy QC execution)
+        shell: bash
         env:
           PYTHONPATH: ${{ github.workspace }}/scripts
         run: |
